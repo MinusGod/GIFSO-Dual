@@ -4,7 +4,7 @@
 
 **GIFSO-Dual: Gauge-Invariant Functional Spectral Preconditioning for LoRA via Cross-Fitted SNR-Adaptive Whitening**
 
-**Vinson Feng** &nbsp;&middot;&nbsp; **Ga Zhang**
+**Yuson Feng** &nbsp;&middot;&nbsp; **Ga Zhang**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](pyproject.toml)
@@ -469,7 +469,7 @@ If you find this code or paper useful in your research, please cite:
 ```bibtex
 @article{feng2026gifsodual,
   title   = {GIFSO-Dual: Gauge-Invariant Functional Spectral Preconditioning for LoRA via Cross-Fitted SNR-Adaptive Whitening},
-  author  = {Vinson Feng and Ga Zhang},
+  author  = {Yuson Feng and Ga Zhang},
   year    = {2026},
   url     = {https://github.com/MinusGod/GIFSO-Dual}
 }
