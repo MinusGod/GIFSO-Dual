@@ -30,8 +30,16 @@ plt.rcParams.update({
 })
 
 
-def build_figures(h: dict, out_dir: Path):
+def build_figures(h: dict, out_dir: Path, fmt: str = "pdf", dpi: int = 300):
     out_dir.mkdir(parents=True, exist_ok=True)
+    exts = ("pdf", "png") if fmt == "both" else (fmt,)
+
+    def _save(fig, stem: str):
+        for ext in exts:
+            if ext == "png":
+                fig.savefig(out_dir / f"{stem}.png", dpi=dpi, bbox_inches="tight")
+            else:
+                fig.savefig(out_dir / f"{stem}.pdf")
 
     # Figure 1: Multi-Step Gauge Invariance + 12-Seed Suite 0 Recovery
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 2.38))
@@ -78,7 +86,7 @@ def build_figures(h: dict, out_dir: Path):
     ax2.set_title("(b) Rotated Anisotropic Recovery (12 Seeds)")
     ax2.legend(ncol=2, frameon=False, loc="upper left", fontsize=6.6, columnspacing=0.9, handletextpad=0.4)
     fig.tight_layout(pad=0.6)
-    fig.savefig(out_dir / "fig1_suite0_gauge.pdf")
+    _save(fig, "fig1_suite0_gauge")
     plt.close(fig)
 
     # Figure 2: Locked 12-Seed NLP Holdout (SST-2 + 4-Task CL)
@@ -128,7 +136,7 @@ def build_figures(h: dict, out_dir: Path):
     ax2.set_title("(b) 4-Task Continual GLUE (12 Seeds)")
     ax2.legend(frameon=False, loc="upper left", fontsize=6.8)
     fig.tight_layout(pad=0.6)
-    fig.savefig(out_dir / "fig2_nlp_12seed.pdf")
+    _save(fig, "fig2_nlp_12seed")
     plt.close(fig)
 
     # Figure 3: Locked 12-Seed Vision Holdout (ViT-Tiny-224 ID & OOD)
@@ -172,7 +180,7 @@ def build_figures(h: dict, out_dir: Path):
     ax2.set_title("(b) ViT-Tiny-224 Per-Sample OOD (12 Seeds)")
     ax2.legend(frameon=False, loc="upper right", fontsize=6.8)
     fig.tight_layout(pad=0.6)
-    fig.savefig(out_dir / "fig3_vision_12seed.pdf")
+    _save(fig, "fig3_vision_12seed")
     plt.close(fig)
 
 
@@ -180,11 +188,13 @@ def main():
     parser = argparse.ArgumentParser(description="Generate paper figures (Figs. 1-3) from holdout JSON.")
     parser.add_argument("--input", type=Path, default=Path("results/holdout_12seed.json"))
     parser.add_argument("--out-dir", type=Path, default=Path("outputs/figures"))
+    parser.add_argument("--format", choices=("pdf", "png", "both"), default="pdf")
+    parser.add_argument("--dpi", type=int, default=300)
     args = parser.parse_args()
 
     data = json.loads(args.input.read_text(encoding="utf-8"))
-    build_figures(data, args.out_dir)
-    print(f"Generated 3 vector PDF figures in {args.out_dir}")
+    build_figures(data, args.out_dir, fmt=args.format, dpi=args.dpi)
+    print(f"Generated 3 figures ({args.format}) in {args.out_dir}")
 
 
 if __name__ == "__main__":
