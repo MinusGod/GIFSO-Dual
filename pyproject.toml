@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gifso-dual"
+version = "1.0.0"
+description = "GIFSO-Dual: Gauge-Invariant Functional Spectral Preconditioning for LoRA via Cross-Fitted SNR-Adaptive Whitening"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Vinson Feng" },
+]
+keywords = [
+    "lora",
+    "low-rank-adaptation",
+    "optimization",
+    "gauge-invariance",
+    "spectral-preconditioning",
+    "continual-learning",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+benchmarks = [
+    "transformers>=4.40.0",
+    "datasets>=2.18.0",
+    "torchvision>=0.16.0",
+    "matplotlib>=3.8.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/MinusGod/GIFSO-Dual"
+Repository = "https://github.com/MinusGod/GIFSO-Dual"
+Issues = "https://github.com/MinusGod/GIFSO-Dual/issues"
+
+[tool.setuptools.packages.find]
+include = ["gifso*"]
